@@ -1,0 +1,76 @@
+# Credentials and per-machine configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.provisionprofile
+key.properties
+local.properties
+**/Secrets.xcconfig
+**/secrets.json
+**/credentials.json
+.netrc
+
+# macOS / IDE personal state
+.DS_Store
+._*
+.idea/
+.vscode/
+*.iml
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Build outputs and caches
+.build/
+build/
+Build/
+DerivedData/
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+.dart_tool/
+.fvm/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+Pods/
+.symlinks/
+node_modules/
+coverage/
+.poc-backups/
+__pycache__/
+*.pyc
+
+# Generated Flutter machine-specific files
+**/Flutter/Generated.xcconfig
+**/Flutter/flutter_export_environment.sh
+**/Flutter/ephemeral/
+**/GeneratedPluginRegistrant.java
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+
+# Binary artifacts / backups / logs
+*.apk
+*.aab
+*.ipa
+*.app/
+*.xcarchive/
+*.dSYM/
+*.dSYM.zip
+*.log
+*.zip
+*.tar.gz
+
+# Keep source, project settings, manifests, Package.resolved,
+# pubspec.lock, .fvmrc, dependency lockfiles, and Gradle version files.

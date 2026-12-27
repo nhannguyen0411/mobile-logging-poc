@@ -1,0 +1,22 @@
+services:
+  edot-gateway:
+    image: docker.elastic.co/elastic-agent/elastic-agent:9.6.0
+    container_name: edot-gateway
+
+    restart: unless-stopped
+    mem_limit: 1g
+
+    command: ["--config", "/etc/otel-collector.yml"]
+
+    environment:
+      ELASTIC_AGENT_OTEL: "true"
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./otel-collector.yml:/etc/otel-collector.yml:ro
+
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"

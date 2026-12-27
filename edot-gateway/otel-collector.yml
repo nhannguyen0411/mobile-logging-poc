@@ -1,0 +1,43 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 512
+    spike_limit_mib: 128
+
+exporters:
+  otlp_http/elastic:
+    endpoint: "${env:ELASTIC_OTLP_ENDPOINT}"
+
+    headers:
+      Authorization: "ApiKey ${env:ELASTIC_API_KEY}"
+
+    sending_queue:
+      enabled: true
+      sizer: bytes
+      queue_size: 50000000
+      block_on_overflow: true
+      batch:
+        flush_timeout: 1s
+        min_size: 1000000
+        max_size: 4000000
+
+    retry_on_failure:
+      enabled: true
+      initial_interval: 5s
+      max_interval: 30s
+      max_elapsed_time: 300s
+
+service:
+  pipelines:
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter]
+      exporters: [otlp_http/elastic]
